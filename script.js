@@ -19,6 +19,14 @@ document.getElementById('year').textContent = new Date().getFullYear();
 // Clique nos cards: preenche o serviço e navega suavemente para o orçamento.
 const serviceSelect = document.getElementById('type');
 const contactSection = document.getElementById('contato');
+
+// Pré-seleção ao chegar de outra página (ex.: Serviços → Orçamento).
+const requestedService = new URLSearchParams(window.location.search).get('servico');
+if (requestedService && [...serviceSelect.options].some(option => option.value === requestedService)) {
+  serviceSelect.value = requestedService;
+  serviceSelect.classList.add('service-selected');
+}
+
 document.querySelectorAll('.service-card[data-service]').forEach(card => {
   card.addEventListener('click', event => {
     const chosenService = card.dataset.service;
